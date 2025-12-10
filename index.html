@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rlápis & Redgrave Tattoo Studio</title>
+    <link rel="stylesheet" href="fonts.googleapis.com">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Rlápis Tattoo & Redgrave Tattoo</div>
+            <nav class="nav-links">
+                <ul>
+                    <!-- Links agora possuem a classe 'oculto' e não aparecerão -->
+                    <li><a href="#" onclick="showSection('select-tattooer'); return false;" class="oculto">Agendar/Orçar</a></li>
+                    <li><a href="#" onclick="showSection('adminScreen'); return false;" class="oculto">Admin</a></li>
+                    <li><a href="#" onclick="showSection('supportScreen'); return false;">Suporte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        
+        <!-- SEÇÃO INICIAL/ESCOLHA DO TATUADOR -->
+        <section id="select-tattooer" class="main-card app-screen active-screen">
+            <h2>Escolha seu Artista</h2>
+            <p>Selecione um dos mestres da agulha abaixo para iniciar o agendamento ou orçamento.</p>
+            <div class="tattooer-selection">
+                <!-- Botão Renato (R-Lápis) - Comandos onclick funcionais -->
+                <div class="tattooer-profile" onclick="selectTattooer('RLapis')">
+                    <div class="tattooer-name">R-Lápis Tattoo</div>
+                </div>
+                
+                <!-- Botão Elisio (Redgrave) - Comandos onclick funcionais -->
+                <div class="tattooer-profile" onclick="selectTattooer('Redgrave')">
+                    <div class="tattooer-name">Redgrave Tattoo</div>
+                </div>
+            </div>
+             <!-- Botão de suporte com onclick funcional -->
+             <button onclick="showSection('supportScreen')" class="support-btn">Suporte Técnico</button>
+        </section>
+
+        <!-- SEÇÃO DE AGENDAMENTO/ORÇAMENTO (Formulário) -->
+        <section id="agendar" class="main-card app-screen hidden-screen">
+            <h2 id="agendarTitle">Formulário de Contato</h2>
+            <input type="hidden" id="selectedTattooerName">
+            
+            <!-- Linha 1 do Formulário -->
+            <div class="form-row">
+                <div>
+                    <label for="fullName">Nome Completo:</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div>
+                    <label for="phoneDDD">Telefone WhatsApp com DDD:</label>
+                    <input type="text" id="phoneDDD" placeholder="Ex: 71988887777">
+                </div>
+            </div>
+
+            <!-- Linha 2 do Formulário -->
+            <div class="form-row">
+                <div>
+                    <label for="contactType">Tipo de Contato:</label>
+                    <select id="contactType" onchange="toggleScheduleFields()">
+                        <option value="orcamento">Orçamento de Tattoo</option>
+                        <option value="agendar">Agendar Tattoo</option>
+                    </select>
+                </div>
+                <!-- Este div se expande se o primeiro for pequeno -->
+                <div>
+                    <!-- CAMPOS OCULTOS INICIALMENTE -->
+                    <div id="scheduleField" class="hidden-field">
+                        <label for="availableTime">Horário Disponível:</label>
+                        <select id="availableTime"></select>
+                    </div>
+                    <div id="paymentField" class="hidden-field">
+                        <label for="paymentMethod">Forma de Pagamento:</label>
+                        <select id="paymentMethod">
+                            <option value="credito">Cartão de Crédito</option>
+                            <option value="debito">Cartão de Débito</option>
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="pix">PIX</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campos de largura total -->
+            <div class="form-full-width">
+                <label for="photoUpload">Anexar Fotos de Referência (Até 5 fotos):</label>
+                <input type="file" id="photoUpload" accept="image/png, image/jpeg" multiple max="5">
+            </div>
+
+            <div class="form-full-width">
+                <label for="details">Detalhes (Descrição da arte, local do corpo, referências):</label>
+                <textarea id="details" rows="4"></textarea>
+            </div>
+
+            <button onclick="submitContactForm()">Enviar Solicitação via WhatsApp</button>
+            
+            <button onclick="showSection('select-tattooer')" class="secondary-btn">Voltar</button>
+        </section>
+
+        <!-- SEÇÃO ADMIN (MANTIDA MAS OCULTA PARA O USUÁRIO FINAL) -->
+        <section id="adminScreen" class="admin-card app-screen hidden-screen">
+            <h2>Painel Administrativo</h2>
+             <button onclick="loadAppointmentsForAdmin()">Recarregar Agendamentos/Orçamentos</button>
+            <ul id="adminList"></ul>
+             <button onclick="showSection('select-tattooer')" class="secondary-btn">Voltar ao Menu Principal</button>
+        </section>
+        
+        <!-- Painel de Suporte (Apenas Renato e Redgrave têm a senha) -->
+        <section id="supportScreen" class="admin-card app-screen hidden-screen">
+            <h2>Painel de Suporte</h2>
+            <div id="authArea">
+                <p>Insira a senha mestra para acessar o suporte técnico.</p>
+                <input type="password" id="masterPassword" placeholder="Senha de suporte">
+                <button onclick="authenticateSupport()">Acessar</button>
+            </div>
+            
+            <div id="supportConfig" class="hidden-field">
+                <h3>Relatar Erro na Tela</h3>
+                <p>Use esta função para enviar capturas de tela ou relatórios de erro para o suporte.</p>
+                <label for="errorScreenshot">Anexar Imagem do Erro:</label>
+                <input type="file" id="errorScreenshot" accept="image/png, image/jpeg">
+                <button onclick="sendSupportReport()">Enviar Erro para Suporte (WhatsApp)</button>
+            </div>
+            <button onclick="showSection('select-tattooer')" class="secondary-btn">Voltar</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

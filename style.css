@@ -1,0 +1,90 @@
+/* Paleta: Preto (#000), Cinza Escuro (#333), Vermelho Sangue/Vinho (#8B0000), Cinza Claro (#eee), Dourado (#FFD700), Marrom para contorno (#A52A2A) */
+@import url('fonts.googleapis.com');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Roboto', sans-serif; background-color: #000; color: #eee; line-height: 1.6;
+    background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27www.w3.org width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27 opacity=%270.1%27%3E%F0%9F%92%80%3C/text%3E%3C/svg%3E');
+    background-repeat: repeat;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 0 15px; }
+
+/* LAYOUT DO MENU SUPERIOR SIMPLES */
+.logo { 
+    font-family: 'Skranji', cursive; 
+    font-size: 1.5rem; 
+    color: #FFFFFF; /* Alterado para branco */
+    font-weight: bold; /* Adicionado negrito */
+    text-shadow: 
+        -1px -1px 0 #A52A2A,  
+         1px -1px 0 #A52A2A,
+        -1px  1px 0 #A52A2A,
+         1px  1px 0 #A52A2A; /* Contorno marrom (#A52A2A) */
+}
+header {
+    background-color: #1a1a1a; padding: 1rem 0; box-shadow: 0 4px 10px rgba(139, 0, 0, 0.5);
+    background: linear-gradient(to right, #000 0%, #333 50%, #8B0000 100%);
+}
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.nav-links ul { display: flex; list-style: none; }
+.nav-links li a { color: #eee; text-decoration: none; padding: 0.5rem 0.8rem; transition: color 0.3s; color: inherit; font-size: 0.9rem; }
+
+/* REGRAS ADICIONADAS PARA OCULTAR COMPLETAMENTE ITENS DE NAVEGAÇÃO ESPECÍFICOS */
+/* Esta classe oculta os itens Agendar/Orçar e Admin */
+.nav-links .oculto {
+    display: none !important; 
+    visibility: hidden !important;
+}
+
+/* Continuação do CSS original */
+
+/* ESTILO DO CONTEÚDO PRINCIPAL E CARDS */
+.main-card { background-color: #1a1a1a; padding: 2rem; border-radius: 8px; box-shadow: 0 0 15px rgba(139, 0, 0, 0.5); margin-top: 2rem; }
+.admin-card { background-color: #333; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border: 1px dashed #8B0000; }
+.hidden-screen { display: none; }
+.hidden-field { display: none !important; }
+
+h2 { color: #8B0000; margin-bottom: 1rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+
+/* ESTILO SELEÇÃO DE TATUADOR (CARDS DE PERFIL) */
+.tattooer-selection { display: flex; justify-content: space-around; gap: 20px; margin-top: 1rem; }
+.tattooer-profile {
+    background-color: #333; padding: 1rem; border-radius: 8px; cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s; flex-grow: 1; text-align: center;
+    border: 2px solid transparent;
+}
+.tattooer-profile:hover { transform: translateY(-5px); background-color: #444; border-color: #8B0000; }
+.tattooer-name { font-weight: bold; color: #FFD700; font-size: 1.1rem; }
+
+/* ESTILO DE BOTÕES GERAIS */
+button {
+    background-color: #8B0000; color: white; padding: 10px 15px; border: none;
+    border-radius: 5px; cursor: pointer; margin-top: 1rem; transition: background-color 0.3s;
+    width: 100%; font-size: 1rem;
+}
+button:hover { background-color: #a50000; }
+.secondary-btn { background-color: #333; }
+.secondary-btn:hover { background-color: #555; }
+.support-btn { background-color: #000; color: #FFD700; border: 1px solid #FFD700; width: auto; margin-top: 2rem; }
+
+/* ESTILO DO FORMULÁRIO */
+.form-row { display: flex; gap: 20px; margin-bottom: 1rem; }
+.form-row > div { flex: 1; }
+.form-full-width { margin-bottom: 1rem; }
+
+label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #ccc; }
+input[type="text"], input[type="password"], select, textarea, input[type="file"] {
+    width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #555;
+    background-color: #333; color: white; box-sizing: border-box;
+}
+input:focus, select:focus, textarea:focus { border-color: #8B0000; outline: none; }
+
+/* ESTILO DA LISTA ADMIN */
+#adminList li { background-color: #444; margin-bottom: 10px; padding: 10px; border-radius: 4px; }
+
+/* RESPONSIVIDADE BÁSICA */
+@media (max-width: 600px) {
+    .nav-container { flex-direction: column; gap: 10px; }
+    .nav-links ul { margin-top: 10px; }
+    .form-row { flex-direction: column; }
+    .tattooer-selection { flex-direction: column; }
+}
